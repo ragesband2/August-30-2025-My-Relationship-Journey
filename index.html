@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Relationship Timeline</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .table-container {
+            overflow-x: auto;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255,255,255,0.05);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        th {
+            background: rgba(255,255,255,0.1);
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+        }
+
+        tr:hover {
+            background: rgba(255,255,255,0.1);
+            cursor: pointer;
+            transform: scale(1.02);
+            transition: all 0.3s ease;
+        }
+
+        .ex-number {
+            font-weight: bold;
+            color: #ffeb3b;
+        }
+
+        .details-panel {
+            display: none;
+            background: rgba(0,0,0,0.8);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .image-gallery {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        .image-item {
+            width: 150px;
+            height: 150px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid #fff;
+            transition: all 0.3s ease;
+        }
+
+        .image-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .image-item:hover {
+            transform: rotate(5deg) scale(1.05);
+            filter: hue-rotate(180deg) saturate(200%) brightness(120%);
+            box-shadow: 0 0 20px rgba(255,255,255,0.8);
+        }
+
+        .voice-controls {
+            margin: 15px 0;
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #ff5722;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: #e64a19;
+            transform: translateY(-2px);
+        }
+
+        .timeline-chart {
+            height: 300px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .future-projection {
+            background: rgba(76,175,80,0.2);
+            border-left: 4px solid #4caf50;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .glow-text {
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #e60073, 0 0 40px #e60073, 0 0 50px #e60073, 0 0 60px #e60073, 0 0 70px #e60073; }
+            to { text-shadow: 0 0 20px #fff, 0 0 30px #ff4da6, 0 0 40px #ff4da6, 0 0 50px #ff4da6, 0 0 60px #ff4da6, 0 0 70px #ff4da6, 0 0 80px #ff4da6; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>My Relationship Journey</h1>
+        
+        <div class="table-container">
+            <table id="relationshipTable">
+                <thead>
+                    <tr>
+                        <th>Ex Number</th>
+                        <th>Name/Nickname</th>
+                        <th>Relationship Period</th>
+                        <th>Circumstances</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-ex="1">
+                        <td class="ex-number">1st Ex</td>
+                        <td>Senior High Grade 12</td>
+                        <td>2015-2016</td>
+                        <td>Graduated while being used, moved on quickly</td>
+                        <td>Closed</td>
+                    </tr>
+                    <tr data-ex="2">
+                        <td class="ex-number">2nd Ex</td>
+                        <td>LPU College</td>
+                        <td>2017-2018</td>
+                        <td>Prioritized self-love, immature graduation</td>
+                        <td>Closed</td>
+                    </tr>
+                    <tr data-ex="3">
+                        <td class="ex-number">3rd Ex</td>
+                        <td>Intramuros</td>
+                        <td>2019-2020</td>
+                        <td>Broke up with boyfriend to pursue me, confused feelings</td>
+                        <td>Closed</td>
+                    </tr>
+                    <tr data-ex="4">
+                        <td class="ex-number">4th Ex</td>
+                        <td>Lavanderia (PLM)</td>
+                        <td>2020-2021</td>
+                        <td>Rushed confession, nursing student, 50/50 risk</td>
+                        <td>Closed</td>
+                    </tr>
+                    <tr data-ex="5">
+                        <td class="ex-number">5th Ex</td>
+                        <td>Whiskey Alfonso</td>
+                        <td>2021-2022</td>
+                        <td>Confession after door slam, third party involved</td>
+                        <td>Closed</td>
+                    </tr>
+                    <tr data-ex="6">
+                        <td class="ex-number">6th Ex</td>
+                        <td>Freedom Wall</td>
+                        <td>2022-2023</td>
+                        <td>Bullying incident, boyfriend discovery</td>
+                        <td>Closed</td>
+                    </tr>
+                    <tr data-ex="7">
+                        <td class="ex-number">7th Ex</td>
+                        <td>Z-Axis (Party)</td>
+                        <td>2023-Present</td>
+                        <td>Final love, monogamy-bigamy-polygamy realization</td>
+                        <td>Current</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="detailsPanel" class="details-panel"></div>
+
+        <div class="future-projection">
+            <h3 class="glow-text">Future Projections:</h3>
+            <p>By Age 25 (2029): ~88 remaining exes | By Age 30: 100 polygamous relationships</p>
+            <p>Age-based growth: 30→100, 50→1M, 60→Billion, 70→Trillion, Infinity</p>
+        </div>
+
+        <div class="timeline-chart" id="timelineChart"></div>
+    </div>
+
+    <script>
+        // Detailed information for each ex
+        const exDetails = {
+            1: {
+                name: "Senior High Grade 12",
+                period: "2015-2016",
+                story: "Used me during senior year, graduated while stringing me along. Learned to move on quickly after graduation.",
+                images: ["https://picsum.photos/seed/ex1a/300/200", "https://picsum.photos/seed/ex1b/300/200"],
+                voiceText: "First heartbreak taught me resilience and the importance of self-worth."
+            },
+            2: {
+                name: "LPU College",
+                period: "2017-2018",
+                story: "Prioritized self-love over commitment, graduated while immature. Realized I was just a temporary distraction.",
+                images: ["https://picsum.photos/seed/ex2a/300/200", "https://picsum.photos/seed/ex2b/300/200"],
+                voiceText: "Second lesson: people who aren't ready for commitment shouldn't be in relationships."
+            },
+            3: {
+                name: "Intramuros",
+                period: "2019-2020",
+                story: "Broke up with her boyfriend to pursue me, but couldn't commit fully. Confusion between me and her third party led to messy breakup.",
+                images: ["https://picsum.photos/seed/ex3a/300/200", "https://picsum.photos/seed/ex3b/300/200"],
+                voiceText: "Third experience showed me the dangers of getting involved with someone emotionally unavailable."
+            },
+            4: {
+                name: "Lavanderia (PLM)",
+                period: "2020-2021",
+                story: "Rushed confession while she was studying nursing at PLM. High-risk situation with 50/50 chance of success, ultimately didn't work out.",
+                images: ["https://picsum.photos/seed/ex4a/300/200", "https://picsum.photos/seed/ex4b/300/200"],
+                voiceText: "Fourth attempt taught me patience and understanding of others' life situations."
+            },
+            5: {
+                name: "Whiskey Alfonso",
+                period: "2021-2022",
+                story: "Confessed love after dramatic door slamming incident. Third party involvement made it complicated, leading to abrupt ending.",
+                images: ["https://picsum.photos/seed/ex5a/300/200", "https://picsum.photos/seed/ex5b/300/200"],
+                voiceText: "Fifth relationship reminded me that timing and emotional readiness are crucial."
+            },
+            6: {
+                name: "Freedom Wall",
+                period: "2022-2023",
+                story: "Bullying incident on campus wall revealed she had a boyfriend. Harsh reminder that not everyone values honesty in relationships.",
+                images: ["https://picsum.photos/seed/ex6a/300/200", "https://picsum.photos/seed/ex6b/300/200"],
+                voiceText: "Sixth experience was painful but necessary for my emotional growth and boundary setting."
+            },
+            7: {
+                name: "Z-Axis (Party)",
+                period: "2023-Present",
+                story: "Final love realizing monogamy-bigamy-polygamy spectrum. Overcame 9-year heartbreak pattern through rational thinking and moving forward.",
+                images: ["https://picsum.photos/seed/ex7a/300/200", "https://picsum.photos/seed/ex7b/300/200"],
+                voiceText: "Seventh and current relationship represents my growth and understanding of complex relationship dynamics."
+            }
+        };
+
+        // Audio functionality
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                speechSynthesis.speak(utterance);
+            } else {
+                console.log("Speech synthesis not supported");
+            }
+        }
+
+        // Table row click handler
+        document.querySelectorAll('#relationshipTable tbody tr').forEach(row => {
+            row.addEventListener('click', () => {
+                const exNumber = row.getAttribute('data-ex');
+                const details = exDetails[exNumber];
+                
+                if (details) {
+                    const panel = document.getElementById('detailsPanel');
+                    panel.innerHTML = `
+                        <h2>${details.name} (${details.period})</h2>
+                        <p>${details.story}</p>
+                        
+                        <div class="image-gallery">
+                            ${details.images.map(img => `<div class="image-item"><img src="${img}" alt="Memory ${exNumber}"></div>`).join('')}
+                        </div>
+                        
+                        <div class="voice-controls">
+                            <button onclick="speak('${details.voiceText}')">Listen to Story</button>
+                            <button onclick="document.getElementById('detailsPanel').style.display='none'">Close</button>
+                        </div>
+                    `;
+                    
+                    panel.style.display = 'block';
+                }
+            });
+        });
+
+        // Initialize timeline chart
+        function initTimeline() {
+            const chart = document.getElementById('timelineChart');
+            const years = [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024];
+            
+            years.forEach(year => {
+                const dot = document.createElement('div');
+                dot.style.position = 'absolute';
+                dot.style.width = '12px';
+                dot.style.height = '12px';
+                dot.style.backgroundColor = '#ff5722';
+                dot.style.borderRadius = '50%';
+                dot.style.left = `${((year - 2015) / 9) * 100}%`;
+                dot.style.top = '50%';
+                dot.style.transform = 'translate(-50%, -50%)';
+                dot.style.boxShadow = '0 0 10px rgba(255,87,34,0.7)';
+                
+                const label = document.createElement('div');
+                label.textContent = year;
+                label.style.position = 'absolute';
+                label.style.fontSize = '12px';
+                label.style.color = 'white';
+                label.style.left = `${((year - 2015) / 9) * 100}%`;
+                label.style.top = '60%';
+                label.style.transform = 'translateX(-50%)';
+                
+                chart.appendChild(dot);
+                chart.appendChild(label);
+            });
+        }
+
+        // Initialize everything when page loads
+        window.onload = () => {
+            initTimeline();
+            speak("Welcome to my relationship journey. Click on any ex to hear their story.");
+        };
+    </script>
+</body>
+</html>
